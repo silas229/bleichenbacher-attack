@@ -1,5 +1,7 @@
 # Bleichenbacher-Angriff auf RSA
 
+[![Animo-Präsentation auf GitHub Pages](https://github.com/silas229/bleichenbacher-attack/actions/workflows/pages.yml/badge.svg)](https://silas229.github.io/bleichenbacher-attack/)
+
 Dieses Repository ist ein Experiment: Aus einer fertigen Seminararbeit wird mit Typst eine Präsentation erstellt. Die Folien sind zugleich ein Animo-Deck mit Morphs für den Browser und ein Touying-Deck als PDF. Grundlage sind die Seminararbeit und deren Implementierung im Ordner `thesis/`.
 
 Thema ist der Angriff nach Bleichenbacher auf RSA mit PKCS #1 v1.5 im SSL-v3-Handshake.
