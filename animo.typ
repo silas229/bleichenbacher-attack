@@ -1,6 +1,6 @@
 #import "@preview/animo:0.2.0": *
 #import "inhalt.typ": *
-#import "bausteine.typ": rahmen, folie-breite, folie-hoehe, folien-rand, szene-oben
+#import "bausteine.typ": folie-breite, folie-hoehe, folien-rand, rahmen, szene-oben
 #import "szenen.typ": szenen
 
 #set document(
@@ -32,8 +32,7 @@
     #v(0.3cm)
     #text(size: 19pt)[Der Angriff nach Bleichenbacher auf SSL v3]
 
-    #v(0.7cm)
-    #text(size: 15pt)[Seminararbeit von Lennard Sonntag und Silas Meyer]
+    #place(bottom + center, text(size: 15pt)[Seminararbeit von Lennard Sonntag und Silas Meyer])
   ]
 ]
 
