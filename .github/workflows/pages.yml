@@ -26,7 +26,7 @@ jobs:
         with:
           lfs: true
 
-      - name: Fontist-Cache wiederherstellen
+      - name: Restore Fontist cache
         id: font-cache
         uses: actions/cache@v4
         with:
@@ -48,7 +48,7 @@ jobs:
         with:
           typst-version: ${{ env.TYPST_VERSION }}
 
-      - name: Typst-Package-Cache wiederherstellen
+      - name: Restore Typst package cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/typst/packages

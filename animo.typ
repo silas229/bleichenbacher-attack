@@ -29,7 +29,7 @@
     #set text(fill: white)
     #text(size: 33pt, weight: "bold")[Adaptive-Chosen-Ciphertext-Angriff auf RSA]
 
-    #v(0.3cm)
+    #v(0.7cm)
     #text(size: 19pt)[Der Angriff nach Bleichenbacher auf SSL v3]
 
     #place(bottom + center, text(size: 15pt)[Seminararbeit von Lennard Sonntag und Silas Meyer])
