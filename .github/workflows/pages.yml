@@ -22,13 +22,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: true
 
       - name: Restore Fontist cache
         id: font-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.fontist
           key: fontist-${{ runner.os }}-barlow-jetbrains-mono-v1
@@ -44,12 +44,12 @@ jobs:
         if: steps.font-cache.outputs.cache-hit != 'true'
         run: fontist install "JetBrains Mono" --accept-all-licenses --no-progress
 
-      - uses: typst-community/setup-typst@v4
+      - uses: typst-community/setup-typst@v5
         with:
           typst-version: ${{ env.TYPST_VERSION }}
 
       - name: Restore Typst package cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/typst/packages
           key: typst-packages-${{ runner.os }}-${{ env.TYPST_VERSION }}-${{ hashFiles('**/*.typ') }}
@@ -64,7 +64,7 @@ jobs:
           mkdir -p _site
           cp animo.html _site/index.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -86,7 +86,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   release:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
@@ -98,7 +98,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release-assets
 
