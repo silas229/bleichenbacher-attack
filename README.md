@@ -1,8 +1,20 @@
 # Bleichenbacher-Angriff auf RSA
 
-Präsentation zur Seminararbeit über den Angriff nach Bleichenbacher auf RSA mit PKCS #1 v1.5 im SSL-v3-Handshake.
-Der Vortrag dauert etwa 20 Minuten und besteht aus einer Titelfolie und 21 Folien in vier Teilen: Grundlagen, Angriff, Folgen und Fazit.
+Dieses Repository ist ein Experiment: Aus einer fertigen Seminararbeit wird mit Typst eine Präsentation erstellt. Die Folien sind zugleich ein Animo-Deck mit Morphs für den Browser und ein Touying-Deck als PDF. Grundlage sind die Seminararbeit und deren Implementierung im Ordner `thesis/`.
+
+Thema ist der Angriff nach Bleichenbacher auf RSA mit PKCS #1 v1.5 im SSL-v3-Handshake.
 Die Folien enthalten Diagramme und Formeln. Die Erklärungen stehen in den Sprechernotizen.
+
+## Seminararbeit und Implementierung
+
+- `thesis/thesis.pdf`: Seminararbeit „Adaptive-Chosen-Ciphertext-Angriff auf RSA“ von Lennard Sonntag und Silas Meyer (Ostfalia, Mai 2025), eingereichte Fassung.
+- `thesis/code/`: Python-Implementierung des Angriffs aus der Arbeit.
+  - `rsa.py`: RSA und PKCS #1 v1.5.
+  - `oracle.py`: Server als Padding-Orakel.
+  - `main.py`: Angriff und Messreihe.
+  - `visualize.py`: Auswertung und Diagramme.
+  - Abhängigkeiten in `pyproject.toml` (Poetry).
+  - Die Messdaten liegen in `thesis/code/results/`.
 
 ## Ausgaben
 
