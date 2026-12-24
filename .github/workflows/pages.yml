@@ -1,0 +1,107 @@
+name: Animo-Präsentation auf GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TYPST_VERSION: 0.15.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: fontist/setup-fontist@v2
+
+      - name: Barlow installieren
+        run: fontist install "Barlow" --accept-all-licenses --no-progress
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: ${{ env.TYPST_VERSION }}
+
+      - name: Rendern
+        run: |
+          typst compile --font-path ~/.fontist/fonts touying.typ touying.pdf
+          typst compile --font-path ~/.fontist/fonts animo.typ animo-handout.pdf
+          typst compile --font-path ~/.fontist/fonts --format html --features html animo.typ animo.html
+          mkdir -p _site
+          cp animo.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            touying.pdf
+            animo-handout.pdf
+            animo.html
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+
+      - name: Update rolling main prerelease
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/main-latest" >/dev/null 2>&1; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/main-latest" -f sha="${GITHUB_SHA}" -F force=true
+          else
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/main-latest" -f sha="${GITHUB_SHA}"
+          fi
+
+          if gh release view main-latest >/dev/null 2>&1; then
+            gh release edit main-latest --title "Latest main build" --notes "Automatically updated from main." --prerelease
+          else
+            gh release create main-latest --target "${GITHUB_SHA}" --title "Latest main build" --notes "Automatically updated from main." --prerelease
+          fi
+
+          gh release upload main-latest touying.pdf animo-handout.pdf animo.html --clobber
+
+      - name: Publish versioned release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes "Release for ${GITHUB_REF_NAME}."
+          else
+            gh release create "${GITHUB_REF_NAME}" --target "${GITHUB_SHA}" --title "${GITHUB_REF_NAME}" --notes "Release for ${GITHUB_REF_NAME}."
+          fi
+
+          gh release upload "${GITHUB_REF_NAME}" touying.pdf animo-handout.pdf animo.html --clobber
