@@ -44,7 +44,7 @@ typst compile --format html --features html 'animo.typ' 'animo.html'
 typst compile 'animo.typ' 'animo-handout.pdf'
 ```
 
-Das Titelbild ist KI-generiert. Verwendet werden die Schriften Barlow und Menlo. Ohne Barlow fallen die Decks auf Noto Sans (Touying) bzw. Arial (Animo) zurück. Mit [Fontist](https://www.fontist.org) lässt sich Barlow per `fontist install Barlow` installieren und mit `--font-path ~/.fontist/fonts` einbinden.
+Das Titelbild ist KI-generiert. Verwendet werden die Schriften Barlow und Fontist. Ohne Barlow fallen die Decks auf Noto Sans (Touying) bzw. Arial (Animo) zurück. Mit [Fontist](https://www.fontist.org) lässt sich Barlow per `fontist install Barlow` installieren und mit `--font-path ~/.fontist/fonts` einbinden.
 
 ## Veröffentlichung
 

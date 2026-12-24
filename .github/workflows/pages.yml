@@ -23,11 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - uses: fontist/setup-fontist@v2
 
       - name: Barlow installieren
         run: fontist install "Barlow" --accept-all-licenses --no-progress
+
+      - name: JetBrains Mono installieren
+        run: fontist install "JetBrains Mono" --accept-all-licenses --no-progress
 
       - uses: typst-community/setup-typst@v4
         with:

@@ -1,4 +1,4 @@
-#import "@preview/cetz:0.4.2": canvas, draw, decorations
+#import "@preview/cetz:0.4.2": canvas, decorations, draw
 #import "inhalt.typ": *
 
 // Größe einer Szene in cm (1 CeTZ-Einheit = 1 cm)
@@ -26,7 +26,7 @@
 #let vsi1 = text(fill: orange, $s_(i-1)$)
 
 // Bytes und Hexwerte in Festbreitenschrift
-#let mono(inhalt) = text(font: ("Menlo", "Courier New", "DejaVu Sans Mono"), inhalt)
+#let mono(inhalt) = text(font: ("JetBrains Mono", "Courier New", "DejaVu Sans Mono"), inhalt)
 
 // Eine Szene ist ein Canvas fester Größe. Der unsichtbare Rahmen hält die Größe in jedem Schritt gleich.
 #let szene(inhalt, hoehe: szenen-hoehe) = canvas(length: 1cm, {
@@ -74,7 +74,15 @@
   } else {
     let w = calc.acos((ende - cx) / rx)
     draw.arc((cx, y), start: 180deg, stop: w, radius: (rx, hoehe), anchor: "origin", stroke: st)
-    draw.arc((cx - (ende - links), y), start: w, stop: 0deg, radius: (rx, hoehe), anchor: "origin", stroke: st, mark: marke)
+    draw.arc(
+      (cx - (ende - links), y),
+      start: w,
+      stop: 0deg,
+      radius: (rx, hoehe),
+      anchor: "origin",
+      stroke: st,
+      mark: marke,
+    )
   }
 }
 
@@ -101,8 +109,7 @@
       grid(
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
-        text(fill: blau, size: 27pt, weight: "bold")[#titel],
-        text(fill: grau, size: 15pt)[#abschnitt],
+        text(fill: blau, size: 27pt, weight: "bold")[#titel], text(fill: grau, size: 15pt)[#abschnitt],
       ),
       line(length: 100%, stroke: 1.5pt + blau),
     )
@@ -116,7 +123,10 @@
 // über den Rand der Szene läuft.
 #let rahmen(titel, abschnitt, nummer) = {
   place(top + left, rect(width: 100%, height: szene-oben, fill: white, stroke: none))
-  place(top + left, dx: folien-rand, dy: folien-rand, block(width: folie-breite - 2 * folien-rand, titelzeile(titel, abschnitt)))
+  place(top + left, dx: folien-rand, dy: folien-rand, block(width: folie-breite - 2 * folien-rand, titelzeile(
+    titel,
+    abschnitt,
+  )))
   place(bottom + left, rect(width: 100%, height: folie-hoehe - szene-oben - szene-fenster, fill: white, stroke: none))
   place(bottom + right, dx: -folien-rand, dy: -0.45cm, seitenzahl(nummer))
 }
