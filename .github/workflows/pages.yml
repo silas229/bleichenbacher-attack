@@ -26,17 +26,35 @@ jobs:
         with:
           lfs: true
 
+      - name: Fontist-Cache wiederherstellen
+        id: font-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.fontist
+          key: fontist-${{ runner.os }}-barlow-jetbrains-mono-v1
+
       - uses: fontist/setup-fontist@v2
+        if: steps.font-cache.outputs.cache-hit != 'true'
 
       - name: Barlow installieren
+        if: steps.font-cache.outputs.cache-hit != 'true'
         run: fontist install "Barlow" --accept-all-licenses --no-progress
 
       - name: JetBrains Mono installieren
+        if: steps.font-cache.outputs.cache-hit != 'true'
         run: fontist install "JetBrains Mono" --accept-all-licenses --no-progress
 
       - uses: typst-community/setup-typst@v4
         with:
           typst-version: ${{ env.TYPST_VERSION }}
+
+      - name: Typst-Package-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/typst/packages
+          key: typst-packages-${{ runner.os }}-${{ env.TYPST_VERSION }}-${{ hashFiles('**/*.typ') }}
+          restore-keys: |
+            typst-packages-${{ runner.os }}-${{ env.TYPST_VERSION }}-
 
       - name: Rendern
         run: |
